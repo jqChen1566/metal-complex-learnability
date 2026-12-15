@@ -2,8 +2,7 @@
 
 Code and derived data for the manuscript:
 
-> Level-Resolved Assessment of Cross-Series Transfer in Machine Learning of
-> d- and f-Block Electronic-Structure Properties
+> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
 
 The repository contains the analysis pipeline, graph-neural-network benchmarks,
 quantum-chemical recomputation scripts, and figure-generation code used in the
