@@ -131,9 +131,6 @@ python code/transfer.py
 python code/design_benchmark.py
 python code/design_rebacktest.py
 
-# Figures (the included data_raw directories allow direct execution)
-python figures/fig1/plot_fig1.py
-python figures/fig2_10/plot_fig2.py
 ```
 
 ## 6. Step-by-step workflow
@@ -208,22 +205,8 @@ python qc_recompute/parse_multiref.py
 
 ### 6.7 Figures
 
-```bash
-python figures/fig1/plot_fig1.py
-python figures/fig2_10/plot_fig2.py
-python figures/fig2_10/plot_fig3.py
-python figures/fig2_10/plot_fig4.py
-python figures/fig2_10/plot_fig5.py
-python figures/fig2_10/plot_fig6.py
-python figures/fig2_10/plot_fig7.py
-python figures/fig2_10/plot_fig8.py
-python figures/fig2_10/plot_fig9.py
-python figures/fig2_10/plot_fig10.py
-python figures/fig2_10/plot_toc.py
-python figures/main/plot_main_figure.py
-```
-
-Each figure script reads the derived data in its local `data_raw/` directory and writes outputs next to the script. `figures/fig2_10/make_tiff.py` converts PNG files to 600 dpi TIFF with LZW compression and an embedded sRGB profile. The published Figure 1 SVG includes final manual typesetting adjustments; the script generates the base artwork.
+The derived data behind the manuscript figures are in `figures/*/data_raw/`.
+Plotting scripts are not part of this repository.
 
 ## 7. Script reference
 
@@ -287,21 +270,8 @@ Each figure script reads the derived data in its local `data_raw/` directory and
 
 ### 7.5 figures/
 
-| Script | Purpose |
-|---|---|
-| `fig1/plot_fig1.py` | Manuscript Fig. 1 |
-| `main/plot_main_figure.py` | Model × series × property heatmap set |
-| `fig2_10/plot_fig2.py` | Fig. 2 |
-| `fig2_10/plot_fig3.py` | Fig. 3 |
-| `fig2_10/plot_fig4.py` | Fig. 4 |
-| `fig2_10/plot_fig5.py` | Fig. 5 |
-| `fig2_10/plot_fig6.py` | Fig. 6 |
-| `fig2_10/plot_fig7.py` | Fig. 7 |
-| `fig2_10/plot_fig8.py` | Fig. 8 |
-| `fig2_10/plot_fig9.py` | Fig. 9 |
-| `fig2_10/plot_fig10.py` | Fig. 10 |
-| `fig2_10/plot_toc.py` | Table-of-contents graphic |
-| `fig2_10/make_tiff.py` | PNG to TIFF conversion |
+`figures/` contains the derived data behind the manuscript figures
+(`fig1/data_raw/`, `fig2_10/data_raw/`, `main/data_raw/`).
 
 ## 8. Output directories
 
@@ -313,8 +283,6 @@ Directories under `METAL_ML_RESULTS` retain the analysis-stage labels used in th
 | `E02b/` | Determinant matrix, ablation, leave-one-element |
 | `E03/` | Five-series baselines, transfer, partition sensitivity |
 | `E04/` | Design benchmark and re-evaluation |
-
-Figure scripts write PNG, PDF, and SVG files; `make_tiff.py` produces TIFF files.
 
 ## 9. Reproduction conventions
 

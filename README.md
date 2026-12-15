@@ -5,9 +5,9 @@ Code and derived data for the manuscript:
 > Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
 
 The repository contains the analysis pipeline, graph-neural-network benchmarks,
-quantum-chemical recomputation scripts, and figure-generation code used in the
-study. Raw public datasets are not redistributed; they are obtained from their
-original sources and referenced in the manuscript.
+quantum-chemical recomputation scripts, and the derived data behind the
+manuscript figures. Raw public datasets are not redistributed; they are obtained
+from their original sources and referenced in the manuscript.
 
 ## What is included
 
@@ -17,7 +17,7 @@ original sources and referenced in the manuscript.
 | `gnn/` | Graph construction, SchNet/DimeNet++/CC-Schnet training, SOAP and frozen-feature baselines, and information decomposition |
 | `data_prep/` | Polarizability, node-level, edge-level, RDKit and composition-baseline preparation |
 | `qc_recompute/` | ORCA input generation and parsing for label reproduction and multi-reference anchors |
-| `figures/` | Figure-generation scripts and the small derived tables needed to redraw the manuscript figures |
+| `figures/` | Small derived tables and data behind the manuscript figures |
 | `docs/` | Data layout, environment variables, step-by-step reproduction notes, and the code manual (`manual.md`) |
 
 ## Data
@@ -77,10 +77,6 @@ python code/five_series.py
 python code/transfer.py
 python code/design_benchmark.py
 python code/design_rebacktest.py
-
-# 4. Redraw the figures (derived data are included)
-python figures/fig1/plot_fig1.py
-python figures/fig2_10/plot_fig2.py
 ```
 
 The full sequence, including graph-model and quantum-chemical steps, is in
@@ -88,16 +84,15 @@ The full sequence, including graph-model and quantum-chemical steps, is in
 
 ## Figure data
 
-The small derived tables required to redraw the manuscript figures are included
-under `figures/fig1/data_raw`, `figures/main/data_raw` and
+The small derived tables behind the manuscript figures are included under
+`figures/fig1/data_raw`, `figures/main/data_raw` and
 `figures/fig2_10/data_raw`. These are processed values, not raw quantum-chemical
-outputs. Figure scripts write their outputs next to the script.
+outputs.
 
 ## Outputs
 
 All analysis scripts write to the directory given by `METAL_ML_RESULTS`. The
-default is `results/` at the repository root. The figure scripts write to their
-own directories.
+default is `results/` at the repository root.
 
 ## Citation
 

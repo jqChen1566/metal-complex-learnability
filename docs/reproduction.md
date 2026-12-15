@@ -84,27 +84,9 @@ python qc_recompute/parse_multiref.py
 
 ## 6. Figures
 
-The derived data needed for the figures are included under `figures/`.
-
-```bash
-python figures/fig1/plot_fig1.py
-python figures/fig2_10/plot_fig2.py
-python figures/fig2_10/plot_fig3.py
-python figures/fig2_10/plot_fig4.py
-python figures/fig2_10/plot_fig5.py
-python figures/fig2_10/plot_fig6.py
-python figures/fig2_10/plot_fig7.py
-python figures/fig2_10/plot_fig8.py
-python figures/fig2_10/plot_fig9.py
-python figures/fig2_10/plot_fig10.py
-python figures/fig2_10/plot_toc.py
-```
-
-The published Figure 1 SVG includes final manual typesetting adjustments. The script generates the base artwork and may differ from the typeset version in element spacing.
-
-`figures/main/plot_main_figure.py` regenerates the model × series × property
-heatmaps. `figures/fig2_10/make_tiff.py` converts the PNG outputs to the
-submission TIFF format.
+The derived data behind the manuscript figures are included under `figures/`
+(`fig1/data_raw`, `fig2_10/data_raw`, `main/data_raw`). Plotting scripts are
+not part of this repository.
 
 ## Notes on data and randomness
 
