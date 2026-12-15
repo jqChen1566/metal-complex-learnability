@@ -86,7 +86,7 @@ def main():
                label=METHOD_LABELS[method], zorder=3)
 
     ax.set_xticks(x, [TARGET_LABELS[t] for t in TARGETS], fontsize=9)
-    ax.set_ylabel("Hit rate (|Δ|/σ < 0.1)", fontsize=9.5)
+    ax.set_ylabel(r"Hit rate ($|\Delta|/\sigma_\mathrm{train} < 0.1$)", fontsize=9.5)
     ax.set_ylim(0, 1.05)
     ax.set_yticks(np.arange(0, 1.05, 0.2))
     ax.tick_params(axis="y", labelsize=8.5)

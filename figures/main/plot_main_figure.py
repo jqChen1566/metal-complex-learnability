@@ -58,7 +58,7 @@ HOMO_SINGLE_REMARKS = {
 
 RF_COMP_REMARK = ("RF baseline: element counts (120) + total charge + unpaired electrons; "
                   "500 trees, seed 42; trained on the full series train split")
-MULTI_REMARK = "multi-task joint training (4 targets); train subset 12444; seed 42"
+MULTI_REMARK = "multi-task joint training (4 targets); seed 42"
 
 # Polarizability result files (supplementary table).
 POL_FILES = [
@@ -80,20 +80,21 @@ def load(name):
 
 def cell(prop, series, model):
     """Resolve one grid cell to (value or None, source file, seed, remark)."""
+    suffix = "; corrected 0.5-occupation labels" if series == "5f" else ""
     if model == "rfcomp":
         f = f"result_rfcomp_{series}_{prop}.json"
         d = load(f)
-        return d["test_mae"], f, 42, RF_COMP_REMARK
+        return d["test_mae"], f, 42, RF_COMP_REMARK + suffix
     if prop == "homo":
         f = HOMO_SINGLE_FILES[model][series]
         d = load(f)
         remark = HOMO_SINGLE_REMARKS.get((model, series), "single-target HOMO; seed 42")
-        return d["test_mae_eV"], f, d.get("seed", 42), remark
+        return d["test_mae_eV"], f, d.get("seed", 42), remark + suffix
     f = f"result_{model}_{series}_multi_full.json"
     if not (RAW / f).exists():
         return None, None, None, "not determined"
     d = load(f)
-    return d["test_mae"][prop], f, d.get("seed", 42), MULTI_REMARK
+    return d["test_mae"][prop], f, d.get("seed", 42), MULTI_REMARK + suffix
 
 
 def n_test(series, prop):

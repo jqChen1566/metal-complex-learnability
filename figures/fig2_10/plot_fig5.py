@@ -4,7 +4,8 @@
 # above one mean the model beats the composition baseline. The ratio is
 # dimensionless, so all panels share one diverging colour scale centred at 1.
 #
-# Input : data_raw/main_figure_data.csv (snapshot of the main-figure table)
+# Input : data_raw/main_figure_data.csv (snapshot of the main-figure table,
+#         2026-10-17)
 # Output: fig5_matrix_ratio.png / .pdf
 
 import csv
@@ -41,10 +42,15 @@ PANELS = [
 MISSING_COLOR = "#f0f0f0"
 MISSING_TEXT = "#808080"
 
+EXPECTED_MISSING = set()
+EXPECTED_PENDING = set()
+
 
 def load_grids():
     grids = {prop: np.full((len(MODELS), len(SERIES)), np.nan)
              for prop, _ in PANELS}
+    pending = {prop: np.zeros((len(MODELS), len(SERIES)), dtype=bool)
+               for prop, _ in PANELS}
     with open(RAW / "main_figure_data.csv", newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             prop = row["property"]
@@ -53,21 +59,30 @@ def load_grids():
             i = MODELS.index(row["model"])
             j = SERIES.index(row["series"])
             raw = row["test_mae"].strip()
-            grids[prop][i, j] = float(raw) if raw else np.nan
-    return grids
+            if raw:
+                grids[prop][i, j] = float(raw)
+            elif row["series"] == "5f" and "pending" in row["remark"].lower():
+                pending[prop][i, j] = True
+    return grids, pending
 
 
-def check_missing(grids):
-    expected = {("lumo", "ccschnet", "4d"), ("gap", "ccschnet", "4d"),
-                ("dipole", "ccschnet", "4d")}
+def check_missing(grids, pending):
+    expected = EXPECTED_MISSING | EXPECTED_PENDING
     found = set()
+    found_pending = set()
     for prop, matrix in grids.items():
         for i in range(len(MODELS)):
             for j in range(len(SERIES)):
                 if np.isnan(matrix[i, j]):
-                    found.add((prop, MODELS[i], SERIES[j]))
+                    key = (prop, MODELS[i], SERIES[j])
+                    found.add(key)
+                    if pending[prop][i, j]:
+                        found_pending.add(key)
     if found != expected:
         raise ValueError(f"unexpected missing cells: {found ^ expected}")
+    if found_pending != EXPECTED_PENDING:
+        raise ValueError(
+            f"unexpected pending cells: {found_pending ^ EXPECTED_PENDING}")
 
 
 def text_color(rgba):
@@ -91,7 +106,7 @@ def build_ratios(grids):
     return ratios
 
 
-def draw_panel(ax, matrix, title, norm, cmap, show_rows):
+def draw_panel(ax, matrix, title, norm, cmap, show_rows, pending):
     ax.imshow(np.ma.masked_invalid(matrix), cmap=cmap, norm=norm, aspect="auto")
     ax.set_xticks(np.arange(len(SERIES)), SERIES_LABELS, fontsize=9)
     ax.set_yticks(np.arange(len(MODELS)), MODEL_LABELS, fontsize=9)
@@ -108,7 +123,9 @@ def draw_panel(ax, matrix, title, norm, cmap, show_rows):
         for j in range(len(SERIES)):
             value = matrix[i, j]
             if np.isnan(value):
-                ax.text(j, i, "—", ha="center", va="center", fontsize=8,
+                label = "pending" if pending[i, j] else "—"
+                ax.text(j, i, label, ha="center", va="center",
+                        fontsize=6.0 if pending[i, j] else 8,
                         color=MISSING_TEXT)
             else:
                 ax.text(j, i, f"{value:.2f}", ha="center", va="center",
@@ -116,8 +133,8 @@ def draw_panel(ax, matrix, title, norm, cmap, show_rows):
 
 
 def main():
-    grids = load_grids()
-    check_missing(grids)
+    grids, pending = load_grids()
+    check_missing(grids, pending)
     ratios = build_ratios(grids)
 
     finite = np.concatenate([r[np.isfinite(r)].ravel() for r in ratios.values()])
@@ -135,7 +152,8 @@ def main():
     for index, (prop, title) in enumerate(PANELS):
         r, c = divmod(index, 2)
         ax = fig.add_subplot(outer[r, c])
-        draw_panel(ax, ratios[prop], title, norm, cmap, show_rows=(c == 0))
+        draw_panel(ax, ratios[prop], title, norm, cmap, show_rows=(c == 0),
+                   pending=pending[prop])
 
     cax = fig.add_axes([0.915, 0.075, 0.016, 0.850])
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)

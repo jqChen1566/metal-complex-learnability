@@ -24,9 +24,9 @@ mpl.rcParams["svg.fonttype"] = "none"
 SERIES = [
     ("3d", 41374, "#4C72B0", "🔋", "weakest charge"),
     ("4d", 37450, "#4C72B0", "⭐", "most learnable"),
-    ("5d", 29292, "#4C72B0", "🔁", "best 5f source"),
+    ("5d", 29292, "#4C72B0", "🔁", "best d→5f"),
     ("4f", 17269, "#E07B39", "⚡", "Gd break"),
-    ("5f", 2394, "#765898", "🚀", "extrapolative"),
+    ("5f", 2394, "#765898", "⚖️", "intermediate"),
 ]
 TOTAL = 127779
 FOOTER = "127,779 complexes · 15 properties · 5 metal series"
@@ -83,7 +83,8 @@ def main():
     print("written toc_graphic.png / .pdf / .svg")
     print(f"card {width:.3f} x {BOX_HEIGHT:.3f} in, gap {GAP:.3f} in")
     for name, size, color, emoji, role in SERIES:
-        print(f"  {name}: {size:,} | U+{ord(emoji):04X} {role} | {color}")
+        codes = "+".join(f"U+{ord(ch):04X}" for ch in emoji)
+        print(f"  {name}: {size:,} | {codes} {role} | {color}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "model": "ccschnet",
+  "series": "lnqm",
+  "subset": 12444,
+  "seed": 42,
+  "target": "homo",
+  "unit": "eV",
+  "best_val_mae_eV": 0.3108,
+  "best_epoch": 85,
+  "test_mae_eV": 0.282,
+  "anchor_composition_rf": 0.418
+}

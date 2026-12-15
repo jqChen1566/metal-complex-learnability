@@ -194,18 +194,18 @@ def draw_panel_b(ax, transfer):
     ax.text(0.125, 0.390, "2.7–3.6 eV", ha="center", va="center", fontsize=7,
             color=C_DASH, rotation=75)
     arrow((0.745, 0.555), (0.635, 0.235), C_DASH, "<->", 1.2)
-    ax.text(0.800, 0.400, "3.3–4.9 eV", ha="center", va="center", fontsize=7,
+    ax.text(0.800, 0.400, "2.9–4.5 eV", ha="center", va="center", fontsize=7,
             color=C_DASH, rotation=-75)
 
     # f <-> f: single arrows in each direction (the asymmetry is the point)
     arrow((0.545, 0.235), (0.375, 0.235), C_HL, "->", 2.2, zorder=5)
-    ax.text(0.475, 0.245, "5f→4f: 0.51", ha="center", va="bottom", fontsize=7,
+    ax.text(0.475, 0.245, "5f→4f: 0.42", ha="center", va="bottom", fontsize=7,
             color=C_HL, fontweight="bold")
     arrow((0.350, 0.145), (0.520, 0.145), "#999999", "->", 1.0)
-    ax.text(0.450, 0.128, "4f→5f: 2.2", ha="center", va="top", fontsize=6.0,
+    ax.text(0.450, 0.128, "4f→5f: 1.8", ha="center", va="top", fontsize=6.0,
             color="#777777")
 
-    ax.text(0.5, 0.02, "LoEO: 4f ≈ interpolation · 5f ≈ true extrapolation",
+    ax.text(0.5, 0.02, "LoEO gain: 4f 0.18 · 5f 0.09 eV",
             ha="center", va="bottom", fontsize=6.3, color="#444444")
     ax.set_title("(b) Element axis: zero-shot\ntransfer across five series",
                  fontsize=6.5, fontweight="bold", pad=4)
@@ -250,7 +250,7 @@ def draw_panel_c(ax):
              ["low-dim levers (HOMO/LUMO, gap,",
               "dipole): reachable by all methods",
               "fine structure (polarizability,",
-              r"cn$_{\mathrm{mean}}$): gradient-only"], title_fs=6.0,
+              r"cn$_{\mathrm{mean}}$): method-dependent"], title_fs=6.0,
              line_start=0.048, line_step=0.040)
 
     def v_arrow(y0, y1):

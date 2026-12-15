@@ -4,7 +4,8 @@
   "target": "homo",
   "n_train": 1896,
   "n_test": 247,
-  "test_mae": 0.9788,
+  "test_mae": 0.7461,
   "features": "element counts (120) + charge + unpaired",
-  "rf": "500 trees, seed 42"
+  "rf": "500 trees, seed 42",
+  "labels": "corrected 0.5-occupation boundary"
 }

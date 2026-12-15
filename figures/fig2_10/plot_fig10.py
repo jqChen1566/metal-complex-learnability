@@ -89,7 +89,7 @@ def main():
                        linewidth=0.8, zorder=3)
 
     ax.set_xticks(x, [TARGET_LABELS[t] for t in TARGETS], fontsize=9)
-    ax.set_ylabel("Re-evaluation residual (target σ)", fontsize=9.5)
+    ax.set_ylabel("Re-evaluation residual (training-set σ)", fontsize=9.5)
     top = max(max(data[(t, m)]["rf"] for m in METHODS) for t in TARGETS)
     top = max(top, max(starts.values())) * 1.12
     ax.set_ylim(0, top)

@@ -1,0 +1,12 @@
+{
+  "model": "dimenet",
+  "series": "lnqm",
+  "subset": 12444,
+  "seed": 42,
+  "target": "homo",
+  "unit": "eV",
+  "best_val_mae_eV": 0.238,
+  "best_epoch": 112,
+  "test_mae_eV": 0.2208,
+  "anchor_composition_rf": 0.418
+}

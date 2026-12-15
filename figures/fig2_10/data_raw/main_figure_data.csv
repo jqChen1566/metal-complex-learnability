@@ -8,17 +8,17 @@ homo,4d,4d,schnet,SchNet,0.3969,eV,3711,42,single-target HOMO; seed 42
 homo,4d,4d,dimenet,DimeNet++,0.4268,eV,3711,42,single-target HOMO; seed 42
 homo,4d,4d,ccschnet,CC-Schnet,0.2579,eV,3711,42,single-target HOMO; seed 42
 homo,5d,5d,rfcomp,RF-composition,0.3116,eV,2941,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
-homo,5d,5d,schnet,SchNet,0.4426,eV,2941,43,seed 43
+homo,5d,5d,schnet,SchNet,0.4426,eV,2941,43,seed 43 (seed-42 single-target run not available)
 homo,5d,5d,dimenet,DimeNet++,0.4035,eV,2941,42,single-target HOMO; seed 42
 homo,5d,5d,ccschnet,CC-Schnet,0.2665,eV,2941,42,single-target HOMO; seed 42
 homo,lnqm,4f,rfcomp,RF-composition,0.3847,eV,1545,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 homo,lnqm,4f,schnet,SchNet,0.3262,eV,1545,42,"300-epoch single-target run, seed 42"
 homo,lnqm,4f,dimenet,DimeNet++,0.2701,eV,1545,42,single-target HOMO; seed 42
 homo,lnqm,4f,ccschnet,CC-Schnet,0.4698,eV,1545,42,single-target HOMO; seed 42
-homo,5f,5f,rfcomp,RF-composition,0.9788,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
-homo,5f,5f,schnet,SchNet,2.6569,eV,247,42,single-target HOMO; seed 42
-homo,5f,5f,dimenet,DimeNet++,1.8971,eV,247,42,single-target HOMO; seed 42
-homo,5f,5f,ccschnet,CC-Schnet,1.0984,eV,247,42,single-target HOMO; seed 42
+homo,5f,5f,rfcomp,RF-composition,0.7461,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; corrected 0.5-occupation labels"
+homo,5f,5f,schnet,SchNet,2.3035,eV,247,42,single-target HOMO; seed 42; corrected 0.5-occupation labels
+homo,5f,5f,dimenet,DimeNet++,1.5739,eV,247,42,single-target HOMO; seed 42; corrected 0.5-occupation labels
+homo,5f,5f,ccschnet,CC-Schnet,0.8420,eV,247,42,single-target HOMO; seed 42; corrected 0.5-occupation labels
 lumo,3d,3d,rfcomp,RF-composition,0.4384,eV,4095,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 lumo,3d,3d,schnet,SchNet,0.5766,eV,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,3d,3d,dimenet,DimeNet++,0.3826,eV,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -26,7 +26,7 @@ lumo,3d,3d,ccschnet,CC-Schnet,0.3637,eV,4095,42,multi-task joint training (4 tar
 lumo,4d,4d,rfcomp,RF-composition,0.3985,eV,3711,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 lumo,4d,4d,schnet,SchNet,0.4708,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,4d,4d,dimenet,DimeNet++,0.3475,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
-lumo,4d,4d,ccschnet,CC-Schnet,,eV,3711,,not determined
+lumo,4d,4d,ccschnet,CC-Schnet,0.3224,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,5d,5d,rfcomp,RF-composition,0.434,eV,2941,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 lumo,5d,5d,schnet,SchNet,0.5976,eV,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,5d,5d,dimenet,DimeNet++,0.4208,eV,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -35,10 +35,10 @@ lumo,lnqm,4f,rfcomp,RF-composition,0.3772,eV,1545,42,"RF baseline: element count
 lumo,lnqm,4f,schnet,SchNet,0.3893,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,lnqm,4f,dimenet,DimeNet++,0.3383,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 lumo,lnqm,4f,ccschnet,CC-Schnet,0.2769,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
-lumo,5f,5f,rfcomp,RF-composition,0.6649,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
-lumo,5f,5f,schnet,SchNet,1.7379,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-lumo,5f,5f,dimenet,DimeNet++,1.5078,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-lumo,5f,5f,ccschnet,CC-Schnet,0.7244,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
+lumo,5f,5f,rfcomp,RF-composition,0.5995,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; corrected 0.5-occupation labels"
+lumo,5f,5f,schnet,SchNet,1.6695,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+lumo,5f,5f,dimenet,DimeNet++,1.4216,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+lumo,5f,5f,ccschnet,CC-Schnet,0.6948,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
 gap,3d,3d,rfcomp,RF-composition,0.4962,eV,4095,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 gap,3d,3d,schnet,SchNet,0.3491,eV,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,3d,3d,dimenet,DimeNet++,0.2766,eV,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -46,7 +46,7 @@ gap,3d,3d,ccschnet,CC-Schnet,0.4243,eV,4095,42,multi-task joint training (4 targ
 gap,4d,4d,rfcomp,RF-composition,0.4531,eV,3711,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 gap,4d,4d,schnet,SchNet,0.3283,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,4d,4d,dimenet,DimeNet++,0.2627,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
-gap,4d,4d,ccschnet,CC-Schnet,,eV,3711,,not determined
+gap,4d,4d,ccschnet,CC-Schnet,0.378,eV,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,5d,5d,rfcomp,RF-composition,0.4765,eV,2941,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 gap,5d,5d,schnet,SchNet,0.3617,eV,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,5d,5d,dimenet,DimeNet++,0.2812,eV,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -55,10 +55,10 @@ gap,lnqm,4f,rfcomp,RF-composition,0.5247,eV,1545,42,"RF baseline: element counts
 gap,lnqm,4f,schnet,SchNet,0.3854,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,lnqm,4f,dimenet,DimeNet++,0.3204,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 gap,lnqm,4f,ccschnet,CC-Schnet,0.3887,eV,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
-gap,5f,5f,rfcomp,RF-composition,0.8572,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
-gap,5f,5f,schnet,SchNet,1.2923,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-gap,5f,5f,dimenet,DimeNet++,1.0692,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-gap,5f,5f,ccschnet,CC-Schnet,0.9818,eV,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
+gap,5f,5f,rfcomp,RF-composition,0.7848,eV,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; corrected 0.5-occupation labels"
+gap,5f,5f,schnet,SchNet,0.9000,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+gap,5f,5f,dimenet,DimeNet++,0.7422,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+gap,5f,5f,ccschnet,CC-Schnet,0.7332,eV,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
 dipole,3d,3d,rfcomp,RF-composition,2.3971,Debye,4095,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 dipole,3d,3d,schnet,SchNet,1.6392,Debye,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,3d,3d,dimenet,DimeNet++,1.0954,Debye,4095,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -66,7 +66,7 @@ dipole,3d,3d,ccschnet,CC-Schnet,2.0536,Debye,4095,42,multi-task joint training (
 dipole,4d,4d,rfcomp,RF-composition,2.2268,Debye,3711,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 dipole,4d,4d,schnet,SchNet,1.4355,Debye,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,4d,4d,dimenet,DimeNet++,0.9353,Debye,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
-dipole,4d,4d,ccschnet,CC-Schnet,,Debye,3711,,not determined
+dipole,4d,4d,ccschnet,CC-Schnet,1.7476,Debye,3711,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,5d,5d,rfcomp,RF-composition,2.2175,Debye,2941,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
 dipole,5d,5d,schnet,SchNet,1.5679,Debye,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,5d,5d,dimenet,DimeNet++,0.9989,Debye,2941,42,multi-task joint training (4 targets); train subset 12444; seed 42
@@ -75,7 +75,7 @@ dipole,lnqm,4f,rfcomp,RF-composition,0.927,Debye,1545,42,"RF baseline: element c
 dipole,lnqm,4f,schnet,SchNet,0.526,Debye,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,lnqm,4f,dimenet,DimeNet++,0.4087,Debye,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
 dipole,lnqm,4f,ccschnet,CC-Schnet,0.8118,Debye,1545,42,multi-task joint training (4 targets); train subset 12444; seed 42
-dipole,5f,5f,rfcomp,RF-composition,2.0083,Debye,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; trained on the full series train split"
-dipole,5f,5f,schnet,SchNet,2.2481,Debye,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-dipole,5f,5f,dimenet,DimeNet++,1.9756,Debye,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
-dipole,5f,5f,ccschnet,CC-Schnet,1.7722,Debye,247,42,multi-task joint training (4 targets); train subset 12444; seed 42
+dipole,5f,5f,rfcomp,RF-composition,1.9527,Debye,247,42,"RF baseline: element counts (120) + total charge + unpaired electrons; 500 trees, seed 42; dipole labels unchanged by the occupation rule"
+dipole,5f,5f,schnet,SchNet,2.3206,Debye,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+dipole,5f,5f,dimenet,DimeNet++,2.0239,Debye,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels
+dipole,5f,5f,ccschnet,CC-Schnet,1.8556,Debye,247,42,multi-task four-target; seed 42; corrected 0.5-occupation labels

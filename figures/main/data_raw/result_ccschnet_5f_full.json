@@ -1,10 +1,14 @@
 {
   "model": "ccschnet",
   "series": "5f",
-  "subset": 12444,
   "seed": 42,
-  "best_val_mae_eV": 1.0271,
-  "best_epoch": 57,
-  "test_mae_eV": 1.0984,
+  "target": "homo",
+  "unit": "eV",
+  "best_val_mae_eV": 0.8372,
+  "best_epoch": 44,
+  "test_mae_eV": 0.842,
+  "n_train": 1896,
+  "n_val": 251,
+  "n_test": 247,
   "anchor_composition_rf": 0.418
 }

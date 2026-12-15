@@ -4,7 +4,8 @@
 # scale because the units differ (eV for orbital energies and gaps, Debye for
 # dipole moments). Missing cells are drawn as light grey dashes.
 #
-# Input : data_raw/main_figure_data.csv (snapshot of the main-figure table)
+# Input : data_raw/main_figure_data.csv (snapshot of the main-figure table,
+#         2026-10-17)
 # Output: fig4_matrix_mae.png / .pdf
 
 import csv
@@ -41,10 +42,15 @@ PANELS = [
 MISSING_COLOR = "#f0f0f0"
 MISSING_TEXT = "#808080"
 
+EXPECTED_MISSING = set()
+EXPECTED_PENDING = set()
+
 
 def load_grids():
     grids = {prop: np.full((len(MODELS), len(SERIES)), np.nan)
              for prop, _, _ in PANELS}
+    pending = {prop: np.zeros((len(MODELS), len(SERIES)), dtype=bool)
+               for prop, _, _ in PANELS}
     with open(RAW / "main_figure_data.csv", newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             prop = row["property"]
@@ -53,21 +59,30 @@ def load_grids():
             i = MODELS.index(row["model"])
             j = SERIES.index(row["series"])
             raw = row["test_mae"].strip()
-            grids[prop][i, j] = float(raw) if raw else np.nan
-    return grids
+            if raw:
+                grids[prop][i, j] = float(raw)
+            elif row["series"] == "5f" and "pending" in row["remark"].lower():
+                pending[prop][i, j] = True
+    return grids, pending
 
 
-def check_missing(grids):
-    expected = {("lumo", "ccschnet", "4d"), ("gap", "ccschnet", "4d"),
-                ("dipole", "ccschnet", "4d")}
+def check_missing(grids, pending):
+    expected = EXPECTED_MISSING | EXPECTED_PENDING
     found = set()
+    found_pending = set()
     for prop, matrix in grids.items():
         for i in range(len(MODELS)):
             for j in range(len(SERIES)):
                 if np.isnan(matrix[i, j]):
-                    found.add((prop, MODELS[i], SERIES[j]))
+                    key = (prop, MODELS[i], SERIES[j])
+                    found.add(key)
+                    if pending[prop][i, j]:
+                        found_pending.add(key)
     if found != expected:
         raise ValueError(f"unexpected missing cells: {found ^ expected}")
+    if found_pending != EXPECTED_PENDING:
+        raise ValueError(
+            f"unexpected pending cells: {found_pending ^ EXPECTED_PENDING}")
 
 
 def text_color(rgba):
@@ -75,7 +90,7 @@ def text_color(rgba):
     return "black" if 0.299 * r + 0.587 * g + 0.114 * b > 0.6 else "white"
 
 
-def draw_panel(fig, ax, cax, matrix, title, unit, show_rows):
+def draw_panel(fig, ax, cax, matrix, title, unit, show_rows, pending):
     cmap = plt.get_cmap("viridis").copy()
     cmap.set_bad(MISSING_COLOR)
     norm = Normalize(vmin=0.0, vmax=float(np.nanmax(matrix)))
@@ -97,7 +112,9 @@ def draw_panel(fig, ax, cax, matrix, title, unit, show_rows):
         for j in range(len(SERIES)):
             value = matrix[i, j]
             if np.isnan(value):
-                ax.text(j, i, "—", ha="center", va="center", fontsize=8,
+                label = "pending" if pending[i, j] else "—"
+                ax.text(j, i, label, ha="center", va="center",
+                        fontsize=6.0 if pending[i, j] else 8,
                         color=MISSING_TEXT)
             else:
                 ax.text(j, i, f"{value:.3f}", ha="center", va="center",
@@ -110,8 +127,8 @@ def draw_panel(fig, ax, cax, matrix, title, unit, show_rows):
 
 
 def main():
-    grids = load_grids()
-    check_missing(grids)
+    grids, pending = load_grids()
+    check_missing(grids, pending)
 
     fig = plt.figure(figsize=(7.0, 5.8))
     outer = fig.add_gridspec(2, 2, left=0.15, right=0.90, top=0.925,
@@ -121,7 +138,8 @@ def main():
         sub = outer[r, c].subgridspec(1, 2, width_ratios=[1, 0.048], wspace=0.03)
         ax = fig.add_subplot(sub[0, 0])
         cax = fig.add_subplot(sub[0, 1])
-        draw_panel(fig, ax, cax, grids[prop], title, unit, show_rows=(c == 0))
+        draw_panel(fig, ax, cax, grids[prop], title, unit, show_rows=(c == 0),
+                   pending=pending[prop])
 
     fig.savefig(PNG, dpi=600)
     fig.savefig(PDF)

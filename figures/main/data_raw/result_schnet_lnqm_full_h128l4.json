@@ -1,0 +1,12 @@
+{
+  "model": "schnet",
+  "series": "lnqm",
+  "subset": 12444,
+  "seed": 42,
+  "target": "homo",
+  "unit": "eV",
+  "best_val_mae_eV": 0.3699,
+  "best_epoch": 130,
+  "test_mae_eV": 0.35,
+  "anchor_composition_rf": 0.418
+}

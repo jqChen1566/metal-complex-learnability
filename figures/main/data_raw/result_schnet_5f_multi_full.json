@@ -2,18 +2,18 @@
   "model": "schnet",
   "series": "5f",
   "multi": true,
-  "subset": 12444,
   "seed": 42,
   "hidden": 128,
   "layers": 6,
   "lr": 0.001,
-  "best_val_mae_eV": 2.0706,
-  "best_epoch": 69,
+  "best_val_mae_eV": 1.8385,
+  "best_epoch": 73,
   "test_mae": {
-    "homo": 2.4656,
-    "lumo": 1.7379,
-    "gap": 1.2923,
-    "dipole": 2.2481
+    "homo": 2.0399,
+    "lumo": 1.6695,
+    "gap": 0.9,
+    "dipole": 2.3206
   },
-  "anchor_composition_rf": 0.418
+  "anchor_composition_rf": 0.418,
+  "anchor_note": "anchor is the homo RF value"
 }
