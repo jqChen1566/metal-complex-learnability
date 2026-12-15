@@ -100,6 +100,8 @@ python figures/fig2_10/plot_fig10.py
 python figures/fig2_10/plot_toc.py
 ```
 
+The published Figure 1 SVG includes final manual typesetting adjustments. The script generates the base artwork and may differ from the typeset version in element spacing.
+
 `figures/main/plot_main_figure.py` regenerates the model × series × property
 heatmaps. `figures/fig2_10/make_tiff.py` converts the PNG outputs to the
 submission TIFF format.

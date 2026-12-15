@@ -1,7 +1,7 @@
 """E04c: independent rebacktest comparison of design candidates.
 
-Compares four methods: surrogate attainment (proxy |delta|/std) vs
-independent RF attainment (rf |delta|/std), with the RF error at the start
+Compares four methods: surrogate attainment (proxy |delta|/sigma_train) vs
+independent RF attainment (rf |delta|/sigma_train), with the RF error at the start
 point (a real library structure) as baseline, separating surrogate
 exploitation from an unrealistic design space. 10 runs per target.
 Outputs results/E04/rebacktest_compare.csv
@@ -64,7 +64,7 @@ def main():
                 return predict_grad(torch.tensor(X, device=device)).cpu().numpy()
 
         mask, y = Y[key]
-        std_y = float(y[mask].std())
+        sigma_train = float(ys)
         m_tr = mask[tr_idx]
         rf_ind = RandomForestRegressor(n_estimators=200, max_depth=10,
                                        random_state=42, n_jobs=-1)
@@ -77,14 +77,14 @@ def main():
             i0, it = rng.choice(te_idx, size=2, replace=False)
             x0 = featurize_global([all_data[i0]])[0]
             target_value = float(y[it])
-            start_rf.append(abs(float(rf_ind.predict(x0[None, :])[0]) - target_value) / std_y)
+            start_rf.append(abs(float(rf_ind.predict(x0[None, :])[0]) - target_value) / sigma_train)
             bx, bp, _ = optimize(predict_grad, x0, target_value, budget=800, device=device)
-            acc['gradient']['proxy'].append(abs(bp - target_value) / std_y)
-            acc['gradient']['rf'].append(abs(float(rf_ind.predict(bx[None, :])[0]) - target_value) / std_y)
+            acc['gradient']['proxy'].append(abs(bp - target_value) / sigma_train)
+            acc['gradient']['rf'].append(abs(float(rf_ind.predict(bx[None, :])[0]) - target_value) / sigma_train)
             for meth, fn in [('random', random_search), ('ga', ga_search), ('greedy', greedy_search)]:
                 bx, bp, _ = fn(predict_np, x0, target_value, budget=800)
-                acc[meth]['proxy'].append(abs(bp - target_value) / std_y)
-                acc[meth]['rf'].append(abs(float(rf_ind.predict(bx[None, :])[0]) - target_value) / std_y)
+                acc[meth]['proxy'].append(abs(bp - target_value) / sigma_train)
+                acc[meth]['rf'].append(abs(float(rf_ind.predict(bx[None, :])[0]) - target_value) / sigma_train)
         for meth in acc:
             rows.append(dict(target=key, method=meth, n_runs=N_RUNS,
                              proxy_dstd=float(np.mean(acc[meth]['proxy'])),

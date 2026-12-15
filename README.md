@@ -2,8 +2,8 @@
 
 Code and derived data for the manuscript:
 
-> Mapping the Learnability of Metal-Complex Properties: A Five-Series (3d–5f)
-> Machine Learning Study and Audited Inverse Design
+> Level-Resolved Assessment of Cross-Series Transfer in Machine Learning of
+> d- and f-Block Electronic-Structure Properties
 
 The repository contains the analysis pipeline, graph-neural-network benchmarks,
 quantum-chemical recomputation scripts, and figure-generation code used in the
@@ -37,7 +37,6 @@ export METAL_ML_DATA=/path/to/data
 export METAL_ML_RESULTS=/path/to/results
 export LNQM_H5=/path/to/lnqm.h5
 export GRAPH_DIR=/path/to/graph/data
-export SPOOKYNET_DIR=/path/to/SpookyNet   # optional, for the SpookyNet baseline
 ```
 
 The expected directory layout and file schemas are described in
@@ -53,9 +52,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The graph models use PyTorch Geometric. The SpookyNet and MACE-OMol baselines
-require their own upstream packages and pretrained weights; see
-`docs/reproduction.md`.
+The graph models use PyTorch Geometric. The MACE-OMol baseline requires its own
+upstream package and pretrained weights; see `docs/reproduction.md`. A SpookyNet
+interface is retained in the code for development but was not used in the
+reported results.
 
 ## Quick start
 

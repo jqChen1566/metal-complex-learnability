@@ -50,14 +50,16 @@ def featurize_super(structs, z2i):
     return X
 
 
-def make_model(d_in, device):
+def make_model(d_in, device, width=512):
     return nn.Sequential(
-        nn.Linear(d_in, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(),
-        nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 1)).to(device)
+        nn.Linear(d_in, width), nn.ReLU(), nn.Linear(width, width), nn.ReLU(),
+        nn.Linear(width, width // 2), nn.ReLU(),
+        nn.Linear(width // 2, 1)).to(device)
 
 
 def fit_mlp(Xtr, ytr, Xva, yva, Xte, stats=None, init_state=None,
-            lr=1e-3, max_ep=250, patience=25, device=None, seed=42, batch=None):
+            lr=3e-3, max_ep=250, patience=25, device=None, seed=42,
+            batch=None, width=512):
     if device is None:
         device = 'cuda' if torch.cuda.is_available() else 'cpu'
     if batch is None:
@@ -75,7 +77,7 @@ def fit_mlp(Xtr, ytr, Xva, yva, Xte, stats=None, init_state=None,
     Xtr_n = (Xtr - xm) / xs
     Xva_n = (Xva - xm) / xs
     ytr_n = (ytr - ym) / ys
-    model = make_model(Xtr.shape[1], device)
+    model = make_model(Xtr.shape[1], device, width=width)
     if init_state is not None:
         model.load_state_dict(init_state)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
@@ -200,9 +202,13 @@ def main():
             mae = float(np.abs(pred - y_true).mean())
             pred_s = pred - pred.mean() + y_true.mean()
             mae_s = float(np.abs(pred_s - y_true).mean())
+            is_energy = TARGET in ('homo', 'lumo', 'gap')
             zs_rows.append(dict(src=src, tgt=tgt, zeroshot_mae=mae,
-                                zeroshot_mae_eV=mae * EV_PER_HA, shifted_mae=mae_s))
-            print(f'  zs {src}->{tgt}: {mae:.5f} Ha ({mae*EV_PER_HA:.3f} eV)', flush=True)
+                                zeroshot_mae_eV=(mae * EV_PER_HA if is_energy else ''),
+                                shifted_mae=mae_s))
+            unit = 'eV' if is_energy else 'D'
+            value = mae * EV_PER_HA if is_energy else mae
+            print(f'  zs {src}->{tgt}: {mae:.5f} Ha ({value:.3f} {unit})', flush=True)
     np.savez(OUTDIR / f'transfer_preds{suffix}.npz',
              **{k: np.vstack(v) for k, v in preds_out.items()})
     with open(OUTDIR / f'transfer_zeroshot{suffix}.csv', 'w', newline='') as fh:
@@ -220,7 +226,7 @@ def main():
                 rs = np.random.RandomState(10000 + draw)
                 sub = rs.choice(TR[tgtt], size=min(n_sample, len(TR[tgtt])), replace=False)
                 Xtr, ytr = Xd[tgtt][sub], yd[tgtt][sub]
-                p0, _, _ = fit_mlp(Xtr, ytr, Xva, yva, Xte, lr=1e-3)
+                p0, _, _ = fit_mlp(Xtr, ytr, Xva, yva, Xte, lr=3e-3)
                 p1, _, _ = fit_mlp(Xtr, ytr, Xva, yva, Xte,
                                    stats=pre[srct][1], init_state=pre[srct][0], lr=3e-4)
                 curve_rows.append(dict(src=srct, tgt=tgtt, n=n_sample, draw=draw,

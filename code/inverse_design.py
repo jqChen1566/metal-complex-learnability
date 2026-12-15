@@ -226,6 +226,7 @@ def main():
         _, state, stats = fit_mlp(Xtr[m_tr], y[tr_idx][m_tr], Xva[m_va], y[va_idx][m_va],
                                   None, device=device)
         torch.save({'state': state, 'stats': stats, 'target': key,
+                    'width': 512, 'lr': 3e-3,
                     'y_std': float(y[mask].std()), 'y_mean': float(y[mask].mean())},
                    OUTDIR / f'proxy_{key}.pt')
         proxies[key] = (state, stats)
@@ -251,13 +252,12 @@ def main():
                 return predict_grad(torch.tensor(X, device=device)).cpu().numpy()
 
         mask, y = Y[key]
-        yv_all = y[mask]
         # target: take the value of a real test structure (non-trivial, non-median)
         te_first = te_idx[:50][mask[te_idx[:50]]][0]
         target_value = float(y[te_first])
         x0 = featurize_global([all_data[te_idx[1]]])[0]  # start point = a different structure
         pred0 = float(predict_np(x0[None, :])[0])
-        std_y = float(yv_all.std())
+        std_y = float(ys)
         print(f'== diagnostic {key}: target {target_value:.4f} | start pred {pred0:.4f} '
               f'(|Δ|/std = {abs(pred0-target_value)/std_y:.3f}) ==', flush=True)
         _, bp, _ = optimize(predict_grad, x0, target_value, budget=800, device=device)

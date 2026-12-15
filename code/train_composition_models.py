@@ -2,7 +2,7 @@
 
 Protocol: scaffold partition partitions/lnqm_scaffold_12444.json;
 CV = GroupKFold(10) within train by scaffold; RF 200 trees / depth 10;
-MLP = 256-256-128 hidden layers; energy-like targets are reported in eV
+MLP = 512-512-256 hidden layers; energy-like targets are reported in eV
 (x27.2114); the test set is evaluated once.
 
 Outputs: results/E02/full_targets_test_<models>.csv and
@@ -73,9 +73,9 @@ def train_mlp(Xtr, ytr, Xva, yva, Xte, seed=42, max_ep=400, patience=40,
     Xtr_n, Xva_n, Xte_n = (Xtr - xm) / xs, (Xva - xm) / xs, (Xte - xm) / xs
     ytr_n = (ytr - ym) / ys
     model = nn.Sequential(
-        nn.Linear(Xtr.shape[1], 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(),
-        nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 1)).to(device)
-    opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+        nn.Linear(Xtr.shape[1], 512), nn.ReLU(), nn.Linear(512, 512), nn.ReLU(),
+        nn.Linear(512, 256), nn.ReLU(), nn.Linear(256, 1)).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=3e-3)
     sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, factor=0.5, patience=15)
     lossf = nn.L1Loss()
     Xtr_t = torch.tensor(Xtr_n, device=device)

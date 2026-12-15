@@ -9,7 +9,7 @@ License: MIT
 
 This manual describes how to install, configure, run, and extend the code accompanying the manuscript:
 
-> Mapping the Learnability of Metal-Complex Properties: A Five-Series (3d–5f) Machine Learning Study and Audited Inverse Design
+> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
 
 The repository is intended for readers who wish to reproduce the manuscript figures and tables, retrain the models, or build on the analysis. Raw public datasets are not redistributed. LnQM, tmQM, and AcQM must be obtained from their original sources and placed in the layout described in Section 4.
 
@@ -223,7 +223,7 @@ python figures/fig2_10/plot_toc.py
 python figures/main/plot_main_figure.py
 ```
 
-Each figure script reads the derived data in its local `data_raw/` directory and writes outputs next to the script. `figures/fig2_10/make_tiff.py` converts PNG files to 600 dpi TIFF with LZW compression and an embedded sRGB profile.
+Each figure script reads the derived data in its local `data_raw/` directory and writes outputs next to the script. `figures/fig2_10/make_tiff.py` converts PNG files to 600 dpi TIFF with LZW compression and an embedded sRGB profile. The published Figure 1 SVG includes final manual typesetting adjustments; the script generates the base artwork.
 
 ## 7. Script reference
 
@@ -355,7 +355,7 @@ The figure scripts use Arial and a matching mathtext configuration. If Arial is 
 
 If you use this code, please cite the manuscript:
 
-> Mapping the Learnability of Metal-Complex Properties: A Five-Series (3d–5f) Machine Learning Study and Audited Inverse Design
+> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
 
 Journal information and the DOI will be added after publication. The code is released under the MIT License; see `LICENSE` in the repository.
 

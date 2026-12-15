@@ -4,7 +4,7 @@
   paired by CSD code with data/tmqm_properties{,_4d,_5d}.json. The scaffold
   partition idx (partitions/tmqm*_scaffold_*.json) indexes the properties list
   directly (verified by range assertion).
-- 5f: data/acqm/acqm_full.extxyz (ASE, Angstrom) + data/acqm_properties.json;
+- 5f: data/acqm/acqm_full.extxyz (ASE, Angstrom) + data/acqm_properties_occ50.json;
   pairing asserted order-wise on atomic_numbers.
 - target: homo (Hartree in source) -> eV (x EV_PER_HA); acqm takes
   max(homo_up, homo_dn) per the unified caliber.
@@ -110,7 +110,7 @@ def build_tmqm(name, cfg):
 
 
 def build_acqm():
-    props = json.load(open(DATA / "acqm_properties.json"))
+    props = json.load(open(DATA / "acqm_properties_occ50.json"))
     atoms_list = read(str(DATA / "acqm" / "acqm_full.extxyz"), index=":")
     assert len(atoms_list) == len(props), "acqm length mismatch"
     zs, pos, y = [], [], []

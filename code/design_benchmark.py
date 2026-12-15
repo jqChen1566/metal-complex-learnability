@@ -2,7 +2,7 @@
 
 50 independent runs per target (start/target = paired random test
 structures); four methods with the same budget (800 calls);
-metrics: hit rate (|delta|/std < 0.1) and best |delta|/std.
+metrics: hit rate (|delta|/sigma_train < 0.1) and best |delta|/sigma_train.
 Independent rebacktest: gradient best_x -> independent RF (retrained on
 train) prediction, guarding against surrogate exploitation; designability x
 predictability data are written to disk.
@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 from sklearn.ensemble import RandomForestRegressor
 from common import (LNQM_TRAIN, LNQM_TEST, LNQM_EXT, PART_LNQM, RESULTS,
-                    featurize_global)
+                    featurize_global, EV_PER_HA)
 from train_composition_models import build_xy
 from transfer import make_model
 from inverse_design import (PROXY_TARGETS, N_ELEM, optimize, random_search,
@@ -73,7 +73,15 @@ def main():
                 return predict_grad(torch.tensor(X, device=device)).cpu().numpy()
 
         mask, y = Y[key]
-        std_y = float(y[mask].std())
+        # sigma_train is the standard deviation used to standardize the target
+        # when the proxy was fitted; sigma_all is recorded for reference only.
+        sigma_train = float(ys_f)
+        sigma_all = float(y[mask].std())
+        # Orbital-energy targets are stored in Hartree; guard the unit chain.
+        if key == 'homo_up':
+            assert abs(sigma_train * EV_PER_HA - 3.674) < 0.01
+        elif key == 'gap':
+            assert abs(sigma_train * EV_PER_HA - 1.099) < 0.01
         # independent RF (for rebacktest, trained on train)
         m_tr = mask[tr_idx]
         rf_ind = RandomForestRegressor(n_estimators=200, max_depth=10,
@@ -90,16 +98,17 @@ def main():
             target_value = float(y[it])
             bx, bp, _ = optimize(predict_grad, x0, target_value, budget=BUDGET, device=device)
             for name, d in [('gradient', abs(bp - target_value))]:
-                per_method[name].append(d / std_y)
+                per_method[name].append(d / sigma_train)
             # independent rebacktest (gradient method)
             prf = float(rf_ind.predict(bx[None, :])[0])
-            rb_deltas.append((abs(prf - target_value) / std_y, abs(bp - target_value) / std_y))
+            rb_deltas.append((abs(prf - target_value) / sigma_train,
+                              abs(bp - target_value) / sigma_train))
             bx, bp, _ = random_search(predict_np, x0, target_value, budget=BUDGET)
-            per_method['random'].append(abs(bp - target_value) / std_y)
+            per_method['random'].append(abs(bp - target_value) / sigma_train)
             bx, bp, _ = ga_search(predict_np, x0, target_value, budget=BUDGET)
-            per_method['ga'].append(abs(bp - target_value) / std_y)
+            per_method['ga'].append(abs(bp - target_value) / sigma_train)
             bx, bp, _ = greedy_search(predict_np, x0, target_value, budget=BUDGET)
-            per_method['greedy'].append(abs(bp - target_value) / std_y)
+            per_method['greedy'].append(abs(bp - target_value) / sigma_train)
         for name, ds in per_method.items():
             ds = np.array(ds)
             bench_rows.append(dict(target=key, method=name, n_runs=N_RUNS,
@@ -115,7 +124,8 @@ def main():
                             agree_rate=float((np.abs(rb[:, 0] - rb[:, 1]) < THRESH).mean())))
         # predictability (RF-ind test MAE) and designability (cross-method spread)
         mae_rf = float(np.abs(rf_ind.predict(Xte[mask[te_idx]]) - y[te_idx][mask[te_idx]]).mean())
-        design_rows.append(dict(target=key, rf_test_mae=mae_rf, std_y=std_y,
+        design_rows.append(dict(target=key, rf_test_mae=mae_rf,
+                                sigma_train=sigma_train, sigma_all=sigma_all,
                                 grad_dstd=bench_rows[-4]['dstd_mean'],
                                 rand_dstd=bench_rows[-3]['dstd_mean']))
 
