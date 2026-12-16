@@ -87,7 +87,8 @@ The full sequence, including graph-model and quantum-chemical steps, is in
 The small derived tables behind the manuscript figures are included under
 `figures/fig1/data_raw`, `figures/main/data_raw`,
 `figures/fig2_10/data_raw` and `figures/label_audit/data_raw` (label-audit,
-matched-level 4f pilot and covalency tables behind Figures 2, 6 and S4).
+matched-level 4f pilot, PBE0 cross-check and 5f stability-verdict tables, and
+covalency tables behind Figures 2, 6 and S4).
 These are processed values, not raw quantum-chemical outputs.
 
 ## Outputs
