@@ -2,7 +2,7 @@
 
 Code and derived data for the manuscript:
 
-> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
+> How Orbital Labels and Training Size Shape Transfer between Metal Series
 
 The repository contains the analysis pipeline, graph-neural-network benchmarks,
 quantum-chemical recomputation scripts, and the derived data behind the
@@ -40,6 +40,10 @@ export GRAPH_DIR=/path/to/graph/data
 
 The expected directory layout and file schemas are described in
 `docs/data_layout.md`.
+
+The archived data and code release, including the Supporting Information data
+package (`SI_data/`), is available from Zenodo:
+https://doi.org/10.5281/zenodo.25267029.
 
 ## Installation
 

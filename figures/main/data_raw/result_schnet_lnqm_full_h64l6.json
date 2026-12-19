@@ -3,8 +3,10 @@
   "series": "lnqm",
   "subset": 12444,
   "seed": 42,
-  "best_val_mae_eV": 0.3768,
-  "best_epoch": 150,
-  "test_mae_eV": 0.3469,
+  "target": "homo",
+  "unit": "eV",
+  "best_val_mae_eV": 0.3696,
+  "best_epoch": 125,
+  "test_mae_eV": 0.3398,
   "anchor_composition_rf": 0.418
 }

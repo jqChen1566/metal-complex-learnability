@@ -9,7 +9,7 @@ License: MIT
 
 This manual describes how to install, configure, run, and extend the code accompanying the manuscript:
 
-> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
+> How Orbital Labels and Training Size Shape Transfer between Metal Series
 
 The repository is intended for readers who wish to reproduce the manuscript figures and tables, retrain the models, or build on the analysis. Raw public datasets are not redistributed. LnQM, tmQM, and AcQM must be obtained from their original sources and placed in the layout described in Section 4.
 
@@ -323,12 +323,13 @@ The figure scripts use Arial and a matching mathtext configuration. If Arial is 
 
 If you use this code, please cite the manuscript:
 
-> Cross-Series Machine-Learning Errors in d- and f-Block Complexes: Label Conventions, SCF Multistability, and Basis/ECP Effects
+> How Orbital Labels and Training Size Shape Transfer between Metal Series
 
-Journal information and the DOI will be added after publication. The code is released under the MIT License; see `LICENSE` in the repository.
+Journal information and the DOI will be added after publication. The archived data and code release is available from Zenodo: https://doi.org/10.5281/zenodo.25267029. The code is released under the MIT License; see `LICENSE` in the repository.
 
 ## 12. Revision history
 
 | Date | Version | Change |
 |---|---|---|
 | 2026-10-19 | 1.0 | First release: repository layout, data layout, workflow, script reference, outputs, and troubleshooting |
+| 2026-12-19 | 1.1 | Update manuscript title and Zenodo archive reference; refresh derived figure data from the Supporting Information data release |
